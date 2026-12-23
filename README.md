@@ -1,144 +1,56 @@
 # Digital Hoarder
 
-**Take control of your storage. Understand every file.**
+**A Python-based file analysis and storage management tool.**
 
-Digital Hoarder is an open-source storage analysis and file management project designed to help users understand, inspect, and manage their filesystem efficiently.
+Digital Hoarder is a project aimed at helping users understand and manage their storage by analyzing their filesystem and identifying unnecessary files, duplicate copies, and storage usage patterns.
 
-Built around a modular Python backend, Digital Hoarder analyzes filesystem data, identifies duplicate files, categorizes storage usage, and provides meaningful insights into how disk space is consumed.
+The project is currently under development, focusing on building a reliable and efficient Python backend. A Flutter-based graphical interface is planned for the future.
 
-The project aims to provide two ways to interact with your filesystem: a lightweight command-line interface (CLI) for developers and automation, and a modern Flutter desktop application for users who prefer a graphical experience.
+## Features
 
----
+- **Duplicate Detection:** Identify files with identical content using SHA-256 hashing and calculate potentially recoverable storage.
+- **Large File Detection:** Identify files exceeding a configurable size threshold.
+- **Extension Analysis:** Group files by extension and calculate their total count and storage usage.
+- **Old File Detection:** Identify files that haven't been modified within a specified period.
+- **Empty File & Folder Detection:** Find zero-byte files and empty directories.
 
-## ✨ Features
+## Technologies
 
-### 🔍 Filesystem Scanning
-- Recursive directory scanning.
-- File and folder metadata collection.
-- File size, extension, modification date, and path extraction.
-- Structured filesystem information.
-- Efficient metadata reuse across analysis modules.
+- Python
+- pathlib
+- hashlib (SHA-256)
+- datetime
 
-### 📁 Duplicate File Detection
-- Identify duplicate files using SHA-256 hashing.
-- Group identical files together.
-- Calculate duplicate storage consumption.
-- Estimate potentially recoverable disk space.
+## Development Status
 
-### 📊 Storage Analysis
-- Analyze files by extension.
-- Calculate file counts and total storage consumption per extension.
-- Identify large files.
-- Generate structured storage statistics.
+**Currently under active development.**
 
-### 🧠 Advanced Analysis *(Planned)*
-- Old and rarely modified file detection.
-- Empty-file and empty-directory detection.
-- Extension-based category grouping.
-- Storage distribution analysis.
-- Intelligent cleanup recommendations.
-
-### 💻 Multiple Interfaces *(Planned)*
-- Python CLI for developers and automation.
-- Flutter desktop application.
-- Structured JSON reports.
-- Interactive storage visualization.
-
----
-
-## 🏗️ Architecture
-
-Digital Hoarder follows a modular architecture that separates filesystem scanning, analysis, and result aggregation.
-
-```text
-                 DIGITAL HOARDER
-                        |
-              Filesystem Scanner
-                        |
-                 Scanned Data
-                        |
-              Analysis Modules
-                 /    |    \
-                /     |     \
-          Duplicates Large Extensions
-                \     |     /
-                 \    |    /
-              Result Aggregator
-                        |
-                Structured Report
-                        |
-                 +------+------+
-                 |             |
-                CLI       Flutter UI
-```
-
-Each analysis module operates on the already-scanned file list, avoiding unnecessary repeated filesystem traversal.
-
----
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
+| Component | Status |
 |---|---|
-| Python | Core backend and analysis engine |
-| Flutter | Desktop graphical interface |
-| SHA-256 | Duplicate file identification |
-| JSON | Structured report export |
-| Typer *(planned)* | CLI development |
-| Rich *(planned)* | Enhanced terminal interface |
+| Filesystem Scanner | Implemented |
+| Duplicate Detection | Implemented |
+| Large File Analysis | Implemented |
+| Extension Analysis | Implemented |
+| Old File Analysis | Implemented |
+| Empty File & Folder Detection | Implemented |
+| Backend Reliability & Testing | In progress |
+| CLI | Planned |
+| API | Planned |
+| Flutter Frontend | Planned |
 
----
+## Future Plans
 
-## 🎯 Project Goals
+- Improve scanning performance and error handling.
+- Expand file analysis capabilities.
+- Develop a command-line interface (CLI).
+- Build an API for communication between the backend and frontend.
+- Create a Flutter-based graphical interface.
+- Introduce safe file management and deletion workflows.
 
-Digital Hoarder aims to:
+## Contributing
 
-- Make storage analysis accessible and understandable.
-- Help users identify unnecessary storage consumption.
-- Provide reliable duplicate-file detection.
-- Offer efficient filesystem analysis.
-- Support both terminal-based and graphical workflows.
-- Maintain a modular, extensible architecture.
-- Provide a foundation for future intelligent storage management.
+Suggestions, bug reports, and contributions are welcome!
 
----
+## License
 
-## 🚧 Development Status
-
-Digital Hoarder is currently under active development.
-
-**Implemented:**
-- Recursive filesystem scanning.
-- File metadata collection.
-- SHA-256-based duplicate detection.
-- Duplicate statistics.
-- Large-file analysis.
-- Extension-based file analysis.
-- Centralized structured result aggregation.
-
-**Planned:**
-- Old-file analysis.
-- Empty-file and empty-directory detection.
-- Category-based storage analysis.
-- Advanced storage statistics.
-- Python CLI.
-- Flutter desktop application.
-- JSON report exporting.
-
----
-
-## 🤝 Contributing
-
-Contributions, ideas, bug reports, and suggestions are welcome.
-
-Whether you're interested in filesystem analysis, Python development, Flutter, performance optimization, or storage management, there are plenty of opportunities to contribute.
-
----
-
-## 📜 License
-
-License information will be added before the first public release.
-
----
-
-**Digital Hoarder — Understand your storage. Take control of your files.**
+License not yet selected.
